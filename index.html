@@ -166,6 +166,48 @@ details.cal-help a{color:var(--azt);font-weight:700}
 .ev-t{color:var(--mut);font-size:15px}
 a.g1{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:14px;border:1px solid #c7d9f8;background:#f0f6ff;color:var(--azt);font:700 13px "Nunito Sans",sans-serif;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 a.g1:hover{background:var(--mar);color:#fff;border-color:var(--mar)}a.g1:focus-visible{outline:2px solid var(--azt);outline-offset:2px}
+.t::before{flex:none}
+.sw-t{display:inline-flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+a.os-btn{white-space:nowrap}
+a.os-btn.os-rec{border-color:var(--mar);background:#eef4ff;color:var(--mar)}
+a.os-btn.and.os-rec{border-color:#1b8a4b;background:#eefaf3;color:#145a32}
+button,a{-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+ .ley{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px!important;padding:12px!important;font-size:13px!important}
+ .sw{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+ .sw .t{font-size:13px!important;padding:3px 8px!important;white-space:nowrap}
+ .sw .cx{width:32px;height:22px;flex:none}
+ .sw-t{display:flex;flex-direction:column;gap:1px;line-height:1.25}
+ .sw-t b.lab{font-size:13.5px}
+ .grp{-webkit-overflow-scrolling:touch;padding-right:12px}
+}
+@media(max-width:600px){
+ header{padding:18px 0 16px}
+ header .in,main{padding-inline:12px}
+ main{padding-top:14px;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+ .logos{gap:14px;margin:0 0 10px}.logos img{height:34px}.logos img+img{height:38px}.logos img+img+img{height:40px}
+ h1{font-size:clamp(24px,6.8vw,34px)}
+ .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .kpis div{padding:8px 12px;font-size:13px}.kpis b{font-size:22px}
+ .chips{gap:6px;margin-bottom:14px}
+ .grp>span{font-size:12.5px;min-width:52px}
+ .chips button{min-height:38px;padding:0 14px;font-size:14.5px}
+ aside{padding:16px;border-radius:16px}
+ aside h2{font-size:24px}
+ aside ul.lst{max-height:none}
+ .kp{gap:6px;margin-bottom:12px}.kp div{padding:8px}.kp b{font-size:22px}.kp span{font-size:12.5px;line-height:1.2;display:block}
+ a.gcal-btn{min-height:44px;font-size:15px}
+ a.os-btn{min-height:42px;padding:0 8px;gap:6px;font-size:13.5px}
+ a.g1{min-height:34px;padding:0 12px;font-size:13px}
+ .day{grid-template-columns:58px 1fr;padding:8px 10px}
+ .sel .t.me{display:flex;flex-wrap:wrap;flex-direction:row;align-items:center;gap:2px 6px}
+ .sel .t.me::before{order:-2;margin:0!important}
+ .sel .t.me span.me{order:-1;font-weight:900}
+ .sel .t.me span.me::before{content:none!important}
+ .sel .t.me span[data-b]:not(.me){order:0;font-size:.85em;white-space:normal}
+ .sel .t.me span[data-b]:not(.me)::before{content:"· compañero: ";font-style:normal;font-weight:700;opacity:.8}
+ .sel .t.P.me span[data-b]:not(.me)::before{content:"· también: "}
+}
 </style>
 </head>
 <body>
@@ -179,12 +221,12 @@ a.g1:hover{background:var(--mar);color:#fff;border-color:var(--mar)}a.g1:focus-v
 <div class="top">
   <div>
 <div class="ley" aria-label="Simbología">
-  <span class="sw"><i class="t N">Nombre</i><b class="lab">Noche</b> L-V 20:00-08:00</span>
-  <span class="sw"><i class="t N h24"><b>Nombre</b></i><b class="lab">Turno 24 h</b> sábado, domingo o feriado</span>
-  <span class="sw"><i class="t D">Nombre</i><b class="lab">Turno día</b> 14:00-20:00</span>
-  <span class="sw"><i class="t P">Nombre</i><b class="lab">Poli</b> 14:00-18:00</span>
-  <span class="sw"><i class="cx fin"></i><b class="lab">Fin de semana</b> o feriado</span>
-  <span class="sw"><i class="cx mine"></i><b class="lab">Becado elegido</b> sus días se marcan</span>
+  <span class="sw"><i class="t N">Nombre</i><span class="sw-t"><b class="lab">Noche</b><span>L-V 20:00–08:00</span></span></span>
+  <span class="sw"><i class="t N h24"><b>Nombre</b></i><span class="sw-t"><b class="lab">Turno 24 h</b><span>sábado, domingo o feriado</span></span></span>
+  <span class="sw"><i class="t D">Nombre</i><span class="sw-t"><b class="lab">Turno día</b><span>14:00–20:00</span></span></span>
+  <span class="sw"><i class="t P">Nombre</i><span class="sw-t"><b class="lab">Poli</b><span>14:00–18:00</span></span></span>
+  <span class="sw"><i class="cx fin"></i><span class="sw-t"><b class="lab">Fin de semana</b><span>o feriado</span></span></span>
+  <span class="sw"><i class="cx mine"></i><span class="sw-t"><b class="lab">Becado elegido</b><span>sus días se marcan</span></span></span>
 </div>
     <div class="cal" id="cal"></div>
     
@@ -224,6 +266,15 @@ chips.innerHTML=`<div class="grp"><span>Mes</span>${btn('','Todos','')}</div>`+
 }
 const nom={N:'Noche',D:'Día',P:'Poli',DN:'Día + noche',NP:'Noche + poli',PN:'Poli + noche',DP:'Día + poli'};
 const ICS_BASE='https://rrojasvejar-pixel.github.io/turnos-ht/ics/';
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAnd=/Android/i.test(navigator.userAgent);
+const isMob=isIOS||isAnd;
+function gcalEventUrl(webUrl){
+  if(isAnd){
+    return `intent://${webUrl.replace(/^https?:\/\//,'')}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+  }
+  return webUrl;
+}
 const slug=b=>b.replace(/[ .]/g,'');
 const p2=n=>String(n).padStart(2,'0');
 // Enero 2027 (y 1 feb) en Chile es horario de verano (CLST = UTC-3)
@@ -264,12 +315,15 @@ function fichaHTML(){
   const x=D.find(y=>y.b===sel),t=x.t;
   const evs=eventosDe(x);
   const icsUrl=ICS_BASE+slug(x.b)+'.ics';
+  const extAttr=isMob?'':' target="_blank" rel="noopener"';
+  const gcalHref=evs.length===1?gcalEventUrl(evs[0].gcalUrl):gcalSubUrl(x.b);
+  const gcalAttr=evs.length===1?extAttr:' target="_blank" rel="noopener"';
   const calBlock=evs.length?`<div class="cal-actions">
     <p class="cal-hd">Agregar a mi calendario</p>
-    <a class="gcal-btn" href="${esc(gcalSubUrl(x.b))}" target="_blank" rel="noopener">${GCAL_ICON}Google Calendar</a>
+    <a class="gcal-btn" href="${esc(gcalHref)}"${gcalAttr}>${GCAL_ICON}Google Calendar</a>
     <div class="cal-os">
-      <a class="os-btn ios" href="${esc(webcalUrl(x.b))}">${IOS_ICON}iPhone / Apple</a>
-      <a class="os-btn and" href="${esc(icsUrl)}" download="turnos_enero2027_${esc(slug(x.b))}.ics" data-b="${esc(x.b)}">${AND_ICON}Android (.ics)</a>
+      <a class="os-btn ios${isIOS?' os-rec':''}" href="${esc(webcalUrl(x.b))}">${IOS_ICON}iPhone / Apple</a>
+      <a class="os-btn and${isAnd?' os-rec':''}" href="${esc(icsUrl)}" download="turnos_enero2027_${esc(slug(x.b))}.ics" data-b="${esc(x.b)}">${AND_ICON}Android (.ics)</a>
     </div>
     <p class="and-tip" hidden>Archivo <b>.ics</b> descargado: tócalo para abrirlo con tu calendario, o usa <b>+ Google</b> en cada turno abajo.</p>
     <div class="cal-sub">
@@ -278,17 +332,17 @@ function fichaHTML(){
     </div>
     <details class="cal-help">
       <summary>¿Cómo agregarlo en iPhone o Android?</summary>
-      <p><b>iPhone / iPad / Mac:</b> toca <b>iPhone / Apple</b> y confirma <b>Suscribirse</b> (se actualiza solo si cambian turnos). Si abriste este link en WhatsApp y no responde, elige <i>Abrir en Safari</i>.</p>
-      <p><b>Android:</b> toca <b>Android (.ics)</b> y abre el archivo descargado con Samsung Calendar o tu app de calendario. Si usas Google Calendar en Android, puedes tocar <b>+ Google</b> junto a cada turno abajo o importar el <code>.ics</code> en <a href="https://calendar.google.com/calendar/r/settings/export" target="_blank" rel="noopener">Google Calendar web</a>.</p>
-      <p><b>Google Calendar (PC):</b> toca <b>Google Calendar</b> para suscribir todo el mes en 1 clic, o pega el enlace copiado en <i>Otros calendarios → Desde una URL</i>.</p>
+      <p><b>iPhone / Mac:</b> toca <b>iPhone / Apple</b> y confirma <b>Suscribirse</b> (se actualiza solo). Si abriste desde WhatsApp y no responde, elige <i>Abrir en Safari</i>.</p>
+      <p><b>Android:</b> toca <b>Android (.ics)</b> y abre el archivo con tu calendario, o toca <b>+ Google</b> junto a cada turno para abrirlo directo en la app de Google Calendar.</p>
+      <p><b>Google Calendar (mes completo):</b> la app móvil de Google Calendar no permite suscribir URLs desde la app; al tocar <b>Google Calendar</b> se abre una vez en el navegador y, tras confirmar, todos los turnos aparecen solos en la app.</p>
     </details>
   </div>`:`<p class="meta">Sin turnos asignados este mes.</p>`;
   return `<h2>${esc(x.b)}</h2><p class="meta">${esc(x.a)} · ${esc(x.r||'sin rotación en el HT')}</p>
   <div class="strip">${x.c.map((c,i)=>`<i style="--k:${i}" class="${c==='DN'?'DN':c.includes('N')?'N':c.includes('D')?'D':c.includes('P')?'P':''}${fin(i+1)?' f':''}" title="${i+1} ${DOW[dow(i+1)]}"></i>`).join('')}</div><div class="sl"><span>1</span><span>15</span><span>31</span></div>
   <div class="kp"><div><b>${esc(t.N)}</b><span>noches</span></div><div><b>${esc(t['N FDS'])}</b><span>de fin de semana</span></div><div><b>${esc(t.D)}</b><span>turnos de día</span></div>
-  <div><b>${esc(t.P)}</b><span>polis</span></div><div><b>${esc(t.Horas)}</b><span>horas</span></div><div><b>${esc(t['h/día'])}</b><span>h por día en HT</span></div></div>
+  <div><b>${esc(t.P)}</b><span>polis</span></div><div><b>${esc(t.Horas)}</b><span>horas</span></div><div><b>${esc(t['h/día']||'—')}</b><span>h por día en HT</span></div></div>
   ${calBlock}
-  <ul class="lst">${evs.map(ev=>`<li><div class="ev-info"><b>${ev.d} ${DOW[dow(ev.d)]}</b><span class="ev-t">${esc(ev.lab)}</span></div><a class="g1" href="${esc(ev.gcalUrl)}" target="_blank" rel="noopener" title="Agregar este turno a Google Calendar">+ Google</a></li>`).join('')}</ul>`;
+  <ul class="lst">${evs.map(ev=>`<li><div class="ev-info"><b>${ev.d} ${DOW[dow(ev.d)]}</b><span class="ev-t">${esc(ev.lab)}</span></div><a class="g1" href="${esc(gcalEventUrl(ev.gcalUrl))}"${extAttr} title="Agregar este turno a Google Calendar">+ Google</a></li>`).join('')}</ul>`;
 }
 let DL=null;
 if(window.claude?.use)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
