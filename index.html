@@ -322,13 +322,31 @@ function fichaHTML(){
   const extAttr=isMob?'':' target="_blank" rel="noopener"';
   const gcalHref=evs.length===1?gcalEventUrl(evs[0].gcalUrl):gcalSubUrl(x.b);
   const gcalAttr=evs.length===1?extAttr:' target="_blank" rel="noopener"';
+  const gcalLabel=(isMob&&evs.length>1)?'Google Calendar (web)':'Google Calendar';
+  const dlName=`turnos_enero2027_${slug(x.b)}.ics`;
+  let mainBtns;
+  if(isIOS){
+    mainBtns=`<a class="gcal-btn" href="${esc(webcalUrl(x.b))}">${IOS_ICON}Calendario iPhone / Apple</a>
+    <div class="cal-os">
+      <a class="os-btn ios" href="${esc(icsUrl)}">${GCAL_ICON}Abrir .ics</a>
+      <a class="os-btn" href="${esc(gcalHref)}"${gcalAttr}>${GCAL_ICON}${gcalLabel}</a>
+    </div>`;
+  }else if(isAnd){
+    mainBtns=`<a class="gcal-btn and-dl" href="${esc(icsUrl)}" download="${esc(dlName)}" data-b="${esc(x.b)}">${AND_ICON}Calendario Android (.ics)</a>
+    <div class="cal-os">
+      <a class="os-btn" href="${esc(gcalHref)}"${gcalAttr}>${GCAL_ICON}${gcalLabel}</a>
+      <a class="os-btn ios" href="${esc(webcalUrl(x.b))}">${IOS_ICON}iPhone / Apple</a>
+    </div>`;
+  }else{
+    mainBtns=`<a class="gcal-btn" href="${esc(gcalHref)}"${gcalAttr}>${GCAL_ICON}${gcalLabel}</a>
+    <div class="cal-os">
+      <a class="os-btn ios" href="${esc(webcalUrl(x.b))}">${IOS_ICON}iPhone / Apple</a>
+      <a class="os-btn and and-dl" href="${esc(icsUrl)}" download="${esc(dlName)}" data-b="${esc(x.b)}">${AND_ICON}Android (.ics)</a>
+    </div>`;
+  }
   const calBlock=evs.length?`<div class="cal-actions">
     <p class="cal-hd">Agregar a mi calendario</p>
-    <a class="gcal-btn" href="${esc(gcalHref)}"${gcalAttr}>${GCAL_ICON}Google Calendar</a>
-    <div class="cal-os">
-      <a class="os-btn ios${isIOS?' os-rec':''}" href="${esc(webcalUrl(x.b))}">${IOS_ICON}iPhone / Apple</a>
-      <a class="os-btn and${isAnd?' os-rec':''}" href="${esc(icsUrl)}" download="turnos_enero2027_${esc(slug(x.b))}.ics" data-b="${esc(x.b)}">${AND_ICON}Android (.ics)</a>
-    </div>
+    ${mainBtns}
     <p class="and-tip" hidden>Archivo <b>.ics</b> descargado: tócalo para abrirlo con tu calendario, o usa <b>+ Google</b> en cada turno abajo.</p>
     <div class="cal-sub">
       <a class="cal-link" href="https://calendar.google.com/calendar/r/settings/export" target="_blank" rel="noopener">Importar .ics</a>
@@ -336,9 +354,9 @@ function fichaHTML(){
     </div>
     <details class="cal-help">
       <summary>¿Cómo agregarlo en iPhone o Android?</summary>
-      <p><b>iPhone / Mac:</b> toca <b>iPhone / Apple</b> y confirma <b>Suscribirse</b> (se actualiza solo). Si abriste desde WhatsApp y no responde, elige <i>Abrir en Safari</i>.</p>
-      <p><b>Android:</b> toca <b>Android (.ics)</b> y abre el archivo con tu calendario, o toca <b>+ Google</b> junto a cada turno para abrirlo directo en la app de Google Calendar.</p>
-      <p><b>Google Calendar (mes completo):</b> la app móvil de Google Calendar no permite suscribir URLs desde la app; al tocar <b>Google Calendar</b> se abre una vez en el navegador y, tras confirmar, todos los turnos aparecen solos en la app.</p>
+      <p><b>iPhone / Mac:</b> toca <b>Calendario iPhone / Apple</b> para suscribirte en 1 toque (se actualiza solo). También puedes tocar <b>Abrir .ics</b> en Safari: muestra <i>“Agregar todos”</i> y te deja elegir iCloud o tu cuenta Google si la vinculaste en <i>Ajustes → Apps → Calendario</i>.</p>
+      <p><b>Android:</b> toca <b>Calendario Android (.ics)</b> y abre el archivo con tu calendario, o toca <b>+ Google</b> junto a cada turno para abrirlo directo en la app de Google Calendar.</p>
+      <p><b>Google Calendar (mes completo):</b> la app móvil de Google Calendar no permite suscribir URLs desde la app; <b>Google Calendar (web)</b> abre una vez en el navegador y, tras confirmar, todos los turnos aparecen solos en la app.</p>
     </details>
   </div>`:`<p class="meta">Sin turnos asignados este mes.</p>`;
   return `<h2>${esc(x.b)}</h2><p class="meta">${esc(x.a)} · ${esc(x.r||'sin rotación en el HT')}</p>
@@ -381,7 +399,7 @@ ficha.addEventListener('click',async e=>{
     setTimeout(()=>{cb.textContent='Copiar enlace'},2200);
     return;
   }
-  const ab=e.target.closest('a.os-btn.and');
+  const ab=e.target.closest('.and-dl');
   if(ab){
     const tip=ficha.querySelector('.and-tip');
     if(tip)tip.hidden=false;
