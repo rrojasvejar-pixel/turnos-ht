@@ -143,13 +143,21 @@ header .in{position:relative}.logos{display:flex;gap:22px;align-items:center;jus
 .sel .t.P.me span[data-b]:not(.me)::before{content:"también en poli: "}
 @media(max-width:600px){.sel .t.me{display:block}.sel .t.me span[data-b]:not(.me)::before{content:" · compañero: "}.sel .t.P.me span[data-b]:not(.me)::before{content:" · también: "}}
 .cal-actions{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px}
+.cal-hd{margin:0;font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
 a.gcal-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;padding:0 18px;border-radius:24px;background:var(--mar);color:#fff;text-decoration:none;font:800 15.5px "Nunito Sans",sans-serif;box-shadow:0 4px 12px #00296b26;transition:background .2s,transform .15s}
 a.gcal-btn:hover{background:var(--azt)}a.gcal-btn:active{transform:scale(.98)}a.gcal-btn:focus-visible{outline:3px solid var(--azt);outline-offset:2px}
 a.gcal-btn svg{width:20px;height:20px;flex:none}
+.cal-os{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+a.os-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 10px;border-radius:22px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:800 14px "Nunito Sans",sans-serif;box-shadow:0 1px 3px #00296b0f;transition:background .2s,border-color .2s,transform .15s}
+a.os-btn svg{width:18px;height:18px;flex:none}
+a.os-btn:active{transform:scale(.97)}a.os-btn:focus-visible{outline:3px solid var(--azt);outline-offset:2px}
+a.os-btn.ios:hover{border-color:#111;background:#f4f5f7}
+a.os-btn.and svg{color:#1b8a4b}a.os-btn.and:hover{border-color:#1b8a4b;background:#eefaf3}
+.and-tip{margin:0;font-size:13px;line-height:1.4;color:#145a32;background:#eefaf3;border:1px solid #b7e4c7;border-radius:10px;padding:8px 10px}
 .cal-sub{display:flex;gap:8px}
-.cal-sub button.ics,.cal-sub button.copy-ics{flex:1;min-height:40px;margin:0;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--mar);font:700 14px "Nunito Sans",sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
-.cal-sub button.ics:hover,.cal-sub button.copy-ics:hover{border-color:var(--azul);background:#eef4ff}
-.cal-sub button.ics:focus-visible,.cal-sub button.copy-ics:focus-visible{outline:3px solid var(--azt);outline-offset:2px}
+.cal-sub a.cal-link,.cal-sub button.copy-ics{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin:0;padding:0 10px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--mar);font:700 13.5px "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.cal-sub a.cal-link:hover,.cal-sub button.copy-ics:hover{border-color:var(--azul);background:#eef4ff}
+.cal-sub a.cal-link:focus-visible,.cal-sub button.copy-ics:focus-visible{outline:3px solid var(--azt);outline-offset:2px}
 details.cal-help{font-size:13.5px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 details.cal-help summary{cursor:pointer;font-weight:700;color:var(--azt)}
 details.cal-help p{margin:8px 0 0;line-height:1.4}
@@ -242,9 +250,12 @@ function eventosDe(x){
   });
   return evs;
 }
-// Google Calendar cid= requiere esquema webcal:// para suscripciones externas
-const gcalSubUrl=b=>`https://calendar.google.com/calendar/r?cid=${encodeURIComponent('webcal://rrojasvejar-pixel.github.io/turnos-ht/ics/'+slug(b)+'.ics')}`;
+// Google Calendar cid= requiere esquema webcal:// para suscripciones externas; iPhone/Apple también usa webcal://
+const webcalUrl=b=>`webcal://rrojasvejar-pixel.github.io/turnos-ht/ics/${slug(b)}.ics`;
+const gcalSubUrl=b=>`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcalUrl(b))}`;
 const GCAL_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>';
+const IOS_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>';
+const AND_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.5.5 0 1 0-.87-.5l-1.87 3.24a11.4 11.4 0 0 0-9.4 0L5.43 5.8a.5.5 0 1 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>';
 function fichaHTML(){
   if(!sel){
     return `<h2>Todo el mes</h2><p class="meta">${D.length} becados · 2 noches diarias y 2 turnos de día cada día hábil</p>
@@ -254,9 +265,23 @@ function fichaHTML(){
   const evs=eventosDe(x);
   const icsUrl=ICS_BASE+slug(x.b)+'.ics';
   const calBlock=evs.length?`<div class="cal-actions">
-    <a class="gcal-btn" href="${esc(gcalSubUrl(x.b))}" target="_blank" rel="noopener">${GCAL_ICON}Agregar a Google Calendar</a>
-    <div class="cal-sub"><button type="button" class="ics" data-b="${esc(x.b)}" hidden>Descargar .ics</button><button type="button" class="copy-ics" data-url="${esc(icsUrl)}">Copiar enlace</button></div>
-    <details class="cal-help"><summary>¿Cómo funciona?</summary><p>El botón principal suscribe todo el mes en Google Calendar (requiere navegador o computador). En celular también puedes tocar <b>+ Google</b> junto a cada turno, o descargar el archivo <b>.ics</b> e importarlo en tu calendario principal desde <a href="https://calendar.google.com/calendar/r/settings/export" target="_blank" rel="noopener">Configuración de Google Calendar</a> (o suscribirte pegando el enlace copiado).</p></details>
+    <p class="cal-hd">Agregar a mi calendario</p>
+    <a class="gcal-btn" href="${esc(gcalSubUrl(x.b))}" target="_blank" rel="noopener">${GCAL_ICON}Google Calendar</a>
+    <div class="cal-os">
+      <a class="os-btn ios" href="${esc(webcalUrl(x.b))}">${IOS_ICON}iPhone / Apple</a>
+      <a class="os-btn and" href="${esc(icsUrl)}" download="turnos_enero2027_${esc(slug(x.b))}.ics" data-b="${esc(x.b)}">${AND_ICON}Android (.ics)</a>
+    </div>
+    <p class="and-tip" hidden>Archivo <b>.ics</b> descargado: tócalo para abrirlo con tu calendario, o usa <b>+ Google</b> en cada turno abajo.</p>
+    <div class="cal-sub">
+      <a class="cal-link" href="https://calendar.google.com/calendar/r/settings/export" target="_blank" rel="noopener">Importar .ics</a>
+      <button type="button" class="copy-ics" data-url="${esc(icsUrl)}">Copiar enlace</button>
+    </div>
+    <details class="cal-help">
+      <summary>¿Cómo agregarlo en iPhone o Android?</summary>
+      <p><b>iPhone / iPad / Mac:</b> toca <b>iPhone / Apple</b> y confirma <b>Suscribirse</b> (se actualiza solo si cambian turnos). Si abriste este link en WhatsApp y no responde, elige <i>Abrir en Safari</i>.</p>
+      <p><b>Android:</b> toca <b>Android (.ics)</b> y abre el archivo descargado con Samsung Calendar o tu app de calendario. Si usas Google Calendar en Android, puedes tocar <b>+ Google</b> junto a cada turno abajo o importar el <code>.ics</code> en <a href="https://calendar.google.com/calendar/r/settings/export" target="_blank" rel="noopener">Google Calendar web</a>.</p>
+      <p><b>Google Calendar (PC):</b> toca <b>Google Calendar</b> para suscribir todo el mes en 1 clic, o pega el enlace copiado en <i>Otros calendarios → Desde una URL</i>.</p>
+    </details>
   </div>`:`<p class="meta">Sin turnos asignados este mes.</p>`;
   return `<h2>${esc(x.b)}</h2><p class="meta">${esc(x.a)} · ${esc(x.r||'sin rotación en el HT')}</p>
   <div class="strip">${x.c.map((c,i)=>`<i style="--k:${i}" class="${c==='DN'?'DN':c.includes('N')?'N':c.includes('D')?'D':c.includes('P')?'P':''}${fin(i+1)?' f':''}" title="${i+1} ${DOW[dow(i+1)]}"></i>`).join('')}</div><div class="sl"><span>1</span><span>15</span><span>31</span></div>
@@ -266,9 +291,7 @@ function fichaHTML(){
   <ul class="lst">${evs.map(ev=>`<li><div class="ev-info"><b>${ev.d} ${DOW[dow(ev.d)]}</b><span class="ev-t">${esc(ev.lab)}</span></div><a class="g1" href="${esc(ev.gcalUrl)}" target="_blank" rel="noopener" title="Agregar este turno a Google Calendar">+ Google</a></li>`).join('')}</ul>`;
 }
 let DL=null;
-if(window.claude?.use)window.claude.use('downloads').then(d=>{DL=d;mostrarIcs()}).catch(()=>{});
-else DL={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}};   // archivo suelto (WhatsApp/correo): descarga normal
-function mostrarIcs(){for(const b of ficha.querySelectorAll('button.ics'))b.hidden=!DL}
+if(window.claude?.use)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
 let tFicha;
 function pintar(anim){
   for(const b of chips.querySelectorAll('button'))b.setAttribute('aria-pressed',String((sel||'')===b.dataset.b));
@@ -277,9 +300,9 @@ function pintar(anim){
   for(const e of cal.querySelectorAll('.t'))e.classList.toggle('me',!!e.querySelector('.me'));
   for(const e of cal.querySelectorAll('.day[data-d]'))e.classList.toggle('mine',!!e.querySelector('.me'));
   clearTimeout(tFicha);
-  if(!anim){ficha.innerHTML=fichaHTML();mostrarIcs();return}
+  if(!anim){ficha.innerHTML=fichaHTML();return}
   ficha.classList.add('out');
-  tFicha=setTimeout(()=>{ficha.innerHTML=fichaHTML();mostrarIcs();ficha.classList.remove('out')},140);
+  tFicha=setTimeout(()=>{ficha.innerHTML=fichaHTML();ficha.classList.remove('out')},140);
 }
 function elegir(b){sel=b||null;try{localStorage.setItem('turnos-ene27-sel',sel||'')}catch(e){}pintar(true)}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)elegir(b.dataset.b)});
@@ -300,12 +323,17 @@ ficha.addEventListener('click',async e=>{
     setTimeout(()=>{cb.textContent='Copiar enlace'},2200);
     return;
   }
-  const ib=e.target.closest('button.ics');
-  if(ib&&DL){const x=D.find(y=>y.b===ib.dataset.b);ib.textContent='Guardando…';
-    try{await DL.save({filename:`turnos_enero2027_${slug(x.b)}.ics`,data:new Blob([x.ics],{type:'text/calendar'})});ib.textContent='Listo: ábrelo'}
-    catch(err){ib.textContent='Error · reintentar'}
-    setTimeout(()=>{ib.textContent='Descargar .ics'},2600);
-    return}
+  const ab=e.target.closest('a.os-btn.and');
+  if(ab){
+    const tip=ficha.querySelector('.and-tip');
+    if(tip)tip.hidden=false;
+    if(window.claude?.use&&DL){
+      e.preventDefault();
+      const x=D.find(y=>y.b===ab.dataset.b);
+      try{await DL.save({filename:`turnos_enero2027_${slug(x.b)}.ics`,data:new Blob([x.ics],{type:'text/calendar'})})}catch(err){}
+    }
+    return;
+  }
   const b=e.target.closest('button.lk');if(b)elegir(b.dataset.b);
 });
 cal.addEventListener('click',e=>{const n=e.target.closest('span[data-b]');if(n)elegir(n.dataset.b===sel?'':n.dataset.b)});
