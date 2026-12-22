@@ -88,6 +88,17 @@ LOCATION:Hospital del Trabajador
 DESCRIPTION:Turno noche (20:00–08:00) · Turnos becados HT enero 2027\nCompañero(a): Fuentes
 END:VEVENT
 BEGIN:VEVENT
+UID:ht-ene27-Chahin-12@turnos
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=America/Santiago:20270118T140000
+DTEND;TZID=America/Santiago:20270118T200000
+SUMMARY:🟠 ☀️ Turno día HT
+CATEGORIES:Turno día
+COLOR:#E0A75D
+LOCATION:Hospital del Trabajador
+DESCRIPTION:Turno día (14:00–20:00) · Turnos becados HT enero 2027\nCompañero(a): Valencia
+END:VEVENT
+BEGIN:VEVENT
 UID:ht-ene27-Chahin-6@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270121T140000
