@@ -5,6 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Turnos HT enero 2027 – Miranda
 X-WR-TIMEZONE:America/Santiago
+X-APPLE-CALENDAR-COLOR:#00296B
 BEGIN:VTIMEZONE
 TZID:America/Santiago
 BEGIN:DAYLIGHT
@@ -25,8 +26,10 @@ UID:ht-ene27-Miranda-0@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270102T090000
 DTEND;TZID=America/Santiago:20270103T090000
-SUMMARY:Turno 24 h HT
+SUMMARY:🔴 ⏰ Turno 24 h HT
+CATEGORIES:Turno 24 h
+COLOR:#00296B
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Fuentes
+DESCRIPTION:Turno 24 h (09:00–09:00) · Turnos becados HT enero 2027\nCompañero(a): Fuentes
 END:VEVENT
 END:VCALENDAR

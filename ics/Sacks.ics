@@ -5,6 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Turnos HT enero 2027 – Sacks
 X-WR-TIMEZONE:America/Santiago
+X-APPLE-CALENDAR-COLOR:#00296B
 BEGIN:VTIMEZONE
 TZID:America/Santiago
 BEGIN:DAYLIGHT
@@ -25,44 +26,54 @@ UID:ht-ene27-Sacks-0@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270104T200000
 DTEND;TZID=America/Santiago:20270105T080000
-SUMMARY:Turno noche HT
+SUMMARY:🔵 🌙 Turno noche HT
+CATEGORIES:Noche
+COLOR:#0B4FB4
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Beaulieu
+DESCRIPTION:Turno noche (20:00–08:00) · Turnos becados HT enero 2027\nCompañero(a): Beaulieu
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Sacks-1@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270112T200000
 DTEND;TZID=America/Santiago:20270113T080000
-SUMMARY:Turno noche HT
+SUMMARY:🔵 🌙 Turno noche HT
+CATEGORIES:Noche
+COLOR:#0B4FB4
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Albert
+DESCRIPTION:Turno noche (20:00–08:00) · Turnos becados HT enero 2027\nCompañero(a): Albert
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Sacks-2@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270118T200000
 DTEND;TZID=America/Santiago:20270119T080000
-SUMMARY:Turno noche HT
+SUMMARY:🔵 🌙 Turno noche HT
+CATEGORIES:Noche
+COLOR:#0B4FB4
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Mino
+DESCRIPTION:Turno noche (20:00–08:00) · Turnos becados HT enero 2027\nCompañero(a): Mino
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Sacks-3@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270124T090000
 DTEND;TZID=America/Santiago:20270125T090000
-SUMMARY:Turno 24 h HT
+SUMMARY:🔴 ⏰ Turno 24 h HT
+CATEGORIES:Turno 24 h
+COLOR:#00296B
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Chahin
+DESCRIPTION:Turno 24 h (09:00–09:00) · Turnos becados HT enero 2027\nCompañero(a): Chahin
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Sacks-4@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270130T090000
 DTEND;TZID=America/Santiago:20270131T090000
-SUMMARY:Turno 24 h HT
+SUMMARY:🔴 ⏰ Turno 24 h HT
+CATEGORIES:Turno 24 h
+COLOR:#00296B
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Fuentes
+DESCRIPTION:Turno 24 h (09:00–09:00) · Turnos becados HT enero 2027\nCompañero(a): Fuentes
 END:VEVENT
 END:VCALENDAR

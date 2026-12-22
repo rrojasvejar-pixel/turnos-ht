@@ -5,6 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Turnos HT enero 2027 – Valencia
 X-WR-TIMEZONE:America/Santiago
+X-APPLE-CALENDAR-COLOR:#00296B
 BEGIN:VTIMEZONE
 TZID:America/Santiago
 BEGIN:DAYLIGHT
@@ -25,107 +26,131 @@ UID:ht-ene27-Valencia-0@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270104T140000
 DTEND;TZID=America/Santiago:20270104T180000
-SUMMARY:Poli HT
+SUMMARY:🟢 🩺 Poli HT
+CATEGORIES:Poli
+COLOR:#008673
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Chahin
+DESCRIPTION:Poli (14:00–18:00) · Turnos becados HT enero 2027\nCompañero(a): Chahin
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-1@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270105T140000
 DTEND;TZID=America/Santiago:20270105T200000
-SUMMARY:Turno día HT
+SUMMARY:🟠 ☀️ Turno día HT
+CATEGORIES:Turno día
+COLOR:#E0A75D
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Uribe
+DESCRIPTION:Turno día (14:00–20:00) · Turnos becados HT enero 2027\nCompañero(a): Uribe
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-2@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270110T090000
 DTEND;TZID=America/Santiago:20270111T090000
-SUMMARY:Turno 24 h HT
+SUMMARY:🔴 ⏰ Turno 24 h HT
+CATEGORIES:Turno 24 h
+COLOR:#00296B
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Beaulieu
+DESCRIPTION:Turno 24 h (09:00–09:00) · Turnos becados HT enero 2027\nCompañero(a): Beaulieu
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-3@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270112T140000
 DTEND;TZID=America/Santiago:20270112T180000
-SUMMARY:Poli HT
+SUMMARY:🟢 🩺 Poli HT
+CATEGORIES:Poli
+COLOR:#008673
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Uribe
+DESCRIPTION:Poli (14:00–18:00) · Turnos becados HT enero 2027\nCompañero(a): Uribe
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-4@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270113T140000
 DTEND;TZID=America/Santiago:20270113T200000
-SUMMARY:Turno día HT
+SUMMARY:🟠 ☀️ Turno día HT
+CATEGORIES:Turno día
+COLOR:#E0A75D
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Uribe
+DESCRIPTION:Turno día (14:00–20:00) · Turnos becados HT enero 2027\nCompañero(a): Uribe
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-5@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270115T200000
 DTEND;TZID=America/Santiago:20270116T080000
-SUMMARY:Turno noche HT
+SUMMARY:🔵 🌙 Turno noche HT
+CATEGORIES:Noche
+COLOR:#0B4FB4
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Mujica
+DESCRIPTION:Turno noche (20:00–08:00) · Turnos becados HT enero 2027\nCompañero(a): Mujica
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-6@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270118T140000
 DTEND;TZID=America/Santiago:20270118T200000
-SUMMARY:Turno día HT
+SUMMARY:🟠 ☀️ Turno día HT
+CATEGORIES:Turno día
+COLOR:#E0A75D
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Siniga
+DESCRIPTION:Turno día (14:00–20:00) · Turnos becados HT enero 2027\nCompañero(a): Siniga
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-7@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270121T140000
 DTEND;TZID=America/Santiago:20270121T180000
-SUMMARY:Poli HT
+SUMMARY:🟢 🩺 Poli HT
+CATEGORIES:Poli
+COLOR:#008673
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Alvarez J.
+DESCRIPTION:Poli (14:00–18:00) · Turnos becados HT enero 2027\nCompañero(a): Alvarez J.
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-8@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270121T200000
 DTEND;TZID=America/Santiago:20270122T080000
-SUMMARY:Turno noche HT
+SUMMARY:🔵 🌙 Turno noche HT
+CATEGORIES:Noche
+COLOR:#0B4FB4
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Mujica
+DESCRIPTION:Turno noche (20:00–08:00) · Turnos becados HT enero 2027\nCompañero(a): Mujica
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-9@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270125T140000
 DTEND;TZID=America/Santiago:20270125T200000
-SUMMARY:Turno día HT
+SUMMARY:🟠 ☀️ Turno día HT
+CATEGORIES:Turno día
+COLOR:#E0A75D
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Uribe
+DESCRIPTION:Turno día (14:00–20:00) · Turnos becados HT enero 2027\nCompañero(a): Uribe
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-10@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270127T200000
 DTEND;TZID=America/Santiago:20270128T080000
-SUMMARY:Turno noche HT
+SUMMARY:🔵 🌙 Turno noche HT
+CATEGORIES:Noche
+COLOR:#0B4FB4
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Mujica
+DESCRIPTION:Turno noche (20:00–08:00) · Turnos becados HT enero 2027\nCompañero(a): Mujica
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Valencia-11@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270129T140000
 DTEND;TZID=America/Santiago:20270129T180000
-SUMMARY:Poli HT
+SUMMARY:🟢 🩺 Poli HT
+CATEGORIES:Poli
+COLOR:#008673
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Uribe · Albert
+DESCRIPTION:Poli (14:00–18:00) · Turnos becados HT enero 2027\nCompañero(a): Uribe · Albert
 END:VEVENT
 END:VCALENDAR

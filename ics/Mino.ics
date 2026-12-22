@@ -5,6 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Turnos HT enero 2027 – Mino
 X-WR-TIMEZONE:America/Santiago
+X-APPLE-CALENDAR-COLOR:#00296B
 BEGIN:VTIMEZONE
 TZID:America/Santiago
 BEGIN:DAYLIGHT
@@ -25,107 +26,131 @@ UID:ht-ene27-Mino-0@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270103T090000
 DTEND;TZID=America/Santiago:20270104T090000
-SUMMARY:Turno 24 h HT
+SUMMARY:🔴 ⏰ Turno 24 h HT
+CATEGORIES:Turno 24 h
+COLOR:#00296B
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Mujica
+DESCRIPTION:Turno 24 h (09:00–09:00) · Turnos becados HT enero 2027\nCompañero(a): Mujica
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-1@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270105T140000
 DTEND;TZID=America/Santiago:20270105T180000
-SUMMARY:Poli HT
+SUMMARY:🟢 🩺 Poli HT
+CATEGORIES:Poli
+COLOR:#008673
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Gonzalez
+DESCRIPTION:Poli (14:00–18:00) · Turnos becados HT enero 2027\nCompañero(a): Gonzalez
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-2@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270108T140000
 DTEND;TZID=America/Santiago:20270108T200000
-SUMMARY:Turno día HT
+SUMMARY:🟠 ☀️ Turno día HT
+CATEGORIES:Turno día
+COLOR:#E0A75D
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Gonzalez
+DESCRIPTION:Turno día (14:00–20:00) · Turnos becados HT enero 2027\nCompañero(a): Gonzalez
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-3@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270109T090000
 DTEND;TZID=America/Santiago:20270110T090000
-SUMMARY:Turno 24 h HT
+SUMMARY:🔴 ⏰ Turno 24 h HT
+CATEGORIES:Turno 24 h
+COLOR:#00296B
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Mujica
+DESCRIPTION:Turno 24 h (09:00–09:00) · Turnos becados HT enero 2027\nCompañero(a): Mujica
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-4@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270114T140000
 DTEND;TZID=America/Santiago:20270114T180000
-SUMMARY:Poli HT
+SUMMARY:🟢 🩺 Poli HT
+CATEGORIES:Poli
+COLOR:#008673
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Chahin
+DESCRIPTION:Poli (14:00–18:00) · Turnos becados HT enero 2027\nCompañero(a): Chahin
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-5@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270115T140000
 DTEND;TZID=America/Santiago:20270115T200000
-SUMMARY:Turno día HT
+SUMMARY:🟠 ☀️ Turno día HT
+CATEGORIES:Turno día
+COLOR:#E0A75D
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Siniga
+DESCRIPTION:Turno día (14:00–20:00) · Turnos becados HT enero 2027\nCompañero(a): Siniga
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-6@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270118T200000
 DTEND;TZID=America/Santiago:20270119T080000
-SUMMARY:Turno noche HT
+SUMMARY:🔵 🌙 Turno noche HT
+CATEGORIES:Noche
+COLOR:#0B4FB4
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Sacks
+DESCRIPTION:Turno noche (20:00–08:00) · Turnos becados HT enero 2027\nCompañero(a): Sacks
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-7@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270121T140000
 DTEND;TZID=America/Santiago:20270121T200000
-SUMMARY:Turno día HT
+SUMMARY:🟠 ☀️ Turno día HT
+CATEGORIES:Turno día
+COLOR:#E0A75D
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Chahin
+DESCRIPTION:Turno día (14:00–20:00) · Turnos becados HT enero 2027\nCompañero(a): Chahin
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-8@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270122T140000
 DTEND;TZID=America/Santiago:20270122T180000
-SUMMARY:Poli HT
+SUMMARY:🟢 🩺 Poli HT
+CATEGORIES:Poli
+COLOR:#008673
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Chahin
+DESCRIPTION:Poli (14:00–18:00) · Turnos becados HT enero 2027\nCompañero(a): Chahin
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-9@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270126T200000
 DTEND;TZID=America/Santiago:20270127T080000
-SUMMARY:Turno noche HT
+SUMMARY:🔵 🌙 Turno noche HT
+CATEGORIES:Noche
+COLOR:#0B4FB4
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Ruz
+DESCRIPTION:Turno noche (20:00–08:00) · Turnos becados HT enero 2027\nCompañero(a): Ruz
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-10@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270128T140000
 DTEND;TZID=America/Santiago:20270128T180000
-SUMMARY:Poli HT
+SUMMARY:🟢 🩺 Poli HT
+CATEGORIES:Poli
+COLOR:#008673
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Chahin
+DESCRIPTION:Poli (14:00–18:00) · Turnos becados HT enero 2027\nCompañero(a): Chahin
 END:VEVENT
 BEGIN:VEVENT
 UID:ht-ene27-Mino-11@turnos
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Santiago:20270129T140000
 DTEND;TZID=America/Santiago:20270129T200000
-SUMMARY:Turno día HT
+SUMMARY:🟠 ☀️ Turno día HT
+CATEGORIES:Turno día
+COLOR:#E0A75D
 LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Alvarez J.
+DESCRIPTION:Turno día (14:00–20:00) · Turnos becados HT enero 2027\nCompañero(a): Alvarez J.
 END:VEVENT
 END:VCALENDAR
