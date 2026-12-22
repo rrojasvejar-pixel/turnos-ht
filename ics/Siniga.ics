@@ -92,13 +92,4 @@ SUMMARY:Turno día HT
 LOCATION:Hospital del Trabajador
 DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Beaulieu
 END:VEVENT
-BEGIN:VEVENT
-UID:ht-ene27-Siniga-8@turnos
-DTSTAMP:20261222T000000Z
-DTSTART;TZID=America/Santiago:20270128T200000
-DTEND;TZID=America/Santiago:20270129T080000
-SUMMARY:Turno noche HT
-LOCATION:Hospital del Trabajador
-DESCRIPTION:Turnos becados HT · enero 2027\nCompañero(a): Beaulieu
-END:VEVENT
 END:VCALENDAR
